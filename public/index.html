@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Simulador Global</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🌍 Leste Europeu</h1>
+    <p>Ferramenta de simulação de leste europeu WWIII</p>
+
+    <button onclick="verificarGuerra()">Verificar Probabilidade</button>
+
+    <div id="resultado"></div>
+
+    <div id="formulario" class="hidden">
+      <h2>Preencha seus dados</h2>
+      <input type="text" id="nome" placeholder="Seu nome">
+      <input type="number" id="idade" placeholder="Sua idade">
+      <select id="sexo">
+        <option value="">Selecione o sexo</option>
+        <option value="masculino">Masculino</option>
+        <option value="feminino">Feminino</option>
+      </select>
+      <button onclick="verificarConvocacao()">Verificar Convocação</button>
+    </div>
+ 
+
+    <h1>🎖️ Tema de Guerra Mundial</h1>
+
+  <!-- Player invisível -->
+  <div id="player"></div>
+
+  <!-- Botão Play/Pause -->
+  <button id="botaoMusica">▶️ Tocar Música</button>
+
+  <script>
+    // 1️⃣ Carrega a API do YouTube
+    let tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.body.appendChild(tag);
+
+    let player;
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('player', {
+        height: '0',  // vídeo invisível
+        width: '0',
+        videoId: 'WFQCYoEdTYs', // ID do vídeo fornecido
+        playerVars: {
+          'autoplay': 0,
+          'controls': 0,
+          'loop': 1,
+          'playlist': 'WFQCYoEdTYs' // necessário para loop
+        },
+        events: {
+          'onReady': onPlayerReady
+        }
+      });
+    }
+
+    function onPlayerReady(event) {
+      const botao = document.getElementById('botaoMusica');
+      botao.addEventListener('click', () => {
+        const estado = player.getPlayerState();
+        // Se estiver pausado ou parado
+        if (estado === YT.PlayerState.PAUSED || estado === YT.PlayerState.CUED || estado === YT.PlayerState.ENDED) {
+          player.playVideo();
+          botao.textContent = "⏸️ Pausar Música";
+        } else {
+          player.pauseVideo();
+          botao.textContent = "▶️ Tocar Música";
+        }
+      });
+    }
+  </script>
+
+    <div id="mensagemFinal"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
